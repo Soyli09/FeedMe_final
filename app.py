@@ -143,6 +143,13 @@ def finish_order():
     flash('Order completed successfully!', 'success')
     return redirect(url_for('view_orders'))
 
+# --- LOGOUT ROUTE ---
+@app.route('/logout')
+def logout():
+    session.pop('user_id', None)
+    flash('You have been logged out.', 'info') # Added flash message
+    return redirect(url_for('login'))
+
 # THE START BLOCK - MUST BE AT THE VERY BOTTOM
 if __name__ == '__main__':
     with app.app_context():

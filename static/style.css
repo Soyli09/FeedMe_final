@@ -939,3 +939,40 @@ td {
 ::-webkit-scrollbar-thumb:hover {
     background: linear-gradient(135deg, var(--accent-green), var(--accent-orange));
 }
+
+/* Add this to the bottom of your style.css */
+
+.flash-messages {
+    width: 100%;
+    max-width: 420px;
+    margin-bottom: 15px;
+}
+
+.alert {
+    padding: 12px 20px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+    animation: slideDown 0.4s ease-out;
+    border: 1px solid transparent;
+}
+
+/* Info styling for logout */
+.alert-info {
+    background: #e3f2fd;
+    color: #1976d2;
+    border-color: #bbdefb;
+}
+
+/* Success styling for "Order Completed" */
+.alert-success {
+    background: #e8f5e9;
+    color: var(--primary-green);
+    border-color: #c8e6c9;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
