@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My FeedMe Lunchbox</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <div class="logo-icon">🍔</div>
+            <h1>FeedMe</h1>
+        </div>
+        <div class="nav-links">
+            <a href="/">Menu</a>
+            <a href="/orders">My Lunchbox</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="dashboard-header">
+            <div class="user-info">
+                <h3>Your Lunchbox</h3>
+                <p class="user-allergies">Saved orders ready to customize and complete</p>
+            </div>
+            <div class="header-actions">
+                <a href="/" class="secondary-btn">← Back to Menu</a>
+            </div>
+        </div>
+
+        {% if not orders %}
+            <div class="empty-state">
+                <h3>Your lunchbox is empty</h3>
+                <p>Start building your perfect meals from our menu</p>
+                <a href="/" class="primary-btn" style="margin-top: 20px; display: inline-block;">Browse Menu</a>
+            </div>
+        {% else %}
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Food Item</th>
+                            <th>Customization</th>
+                            <th>Price</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in orders %}
+                        <tr>
+                            <td>
+                                <div class="food-item-info">
+                                    <h4>{{ order.items_json.split(' (')[0] }}</h4>
+                                    <span class="category-badge">{{ order.items_json.split(' (')[0] | lower }}</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="customization-info">
+                                    {% set details = order.items_json.split('(')[1].replace(')', '') %}
+                                    <span class="ingredient-list">{{ details }}</span>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="price">${{ "%.2f"|format(order.total_price) }}</span>
+                            </td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a href="/edit_order/{{ order.id }}" class="secondary-btn" style="padding: 6px 12px; font-size: 0.8rem;">Edit</a>
+                                    <a href="/delete_order/{{ order.id }}" class="danger-btn" style="padding: 6px 12px; font-size: 0.8rem; margin-left: 5px;">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="lunchbox-footer">
+                <div class="total-summary">
+                    <h4>Total: ${{ "%.2f"|format(orders | sum(attribute='total_price')) }}</h4>
+                    <p>{{ orders | length }} item{{ 's' if orders | length > 1 else '' }} in your lunchbox</p>
+                </div>
+                
+                <div class="lunchbox-actions">
+                    <form action="/finish_order" method="POST" style="display: inline;">
+                        <button type="submit" class="primary-btn" style="padding: 14px 28px; font-size: 1rem;">
+                            🍽️ Finish Order
+                        </button>
+                    </form>
+                    <a href="/" class="secondary-btn" style="padding: 14px 28px; font-size: 1rem; margin-left: 10px;">
+                        🛒 Continue Shopping
+                    </a>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>

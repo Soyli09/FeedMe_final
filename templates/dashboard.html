@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FeedMe - Menu</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <div class="logo-icon">🍔</div>
+            <h1>FeedMe</h1>
+        </div>
+        <div class="nav-links">
+            <a href="/">Menu</a>
+            <a href="/orders">My Lunchbox</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="dashboard-header">
+            <div class="user-info">
+                <h3>Welcome, {{ user.username }}!</h3>
+                <p class="user-allergies">Your Allergies: <strong class="danger">{{ user.allergies if user.allergies else 'None' }}</strong></p>
+            </div>
+            <div class="header-actions">
+                <a href="/orders" class="secondary-btn">View Lunchbox</a>
+            </div>
+        </div>
+
+        <div class="section-header">
+            <h2>Our Delicious Menu</h2>
+            <p class="section-subtitle">Build your perfect meal with our customizable options</p>
+        </div>
+
+        <div class="grid">
+            {% for item in menu %}
+            <div class="card">
+                <div class="food-image-container">
+                    <img src="{{ item.image_url }}" alt="{{ item.name }}" class="food-image">
+                    {% if item.status == "DANGER" %}
+                        <div class="allergy-warning">
+                            <span class="danger-icon">⚠️</span>
+                            <span>Allergen Alert</span>
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <div class="food-content">
+                    <div class="food-header">
+                        <h3>{{ item.name }}</h3>
+                        <span class="category-badge">{{ item.category }}</span>
+                    </div>
+                    
+                    <div class="ingredients-list">
+                        <p><strong>Ingredients:</strong></p>
+                        <div class="ingredients-grid">
+                            {% for ingredient in item.ingredients.split(',') %}
+                            {% set ing_lower = ingredient.strip().lower() %}
+                            {% set user_allergies_lower = user.allergies.lower() if user.allergies else '' %}
+                            {% set is_allergen = ing_lower in user_allergies_lower %}
+                            <span class="ingredient-item {% if is_allergen %}danger{% endif %}">
+                                {{ ingredient.strip() }}
+                                {% if is_allergen %}
+                                    <span class="allergen-highlight">⚠️ Allergen</span>
+                                {% endif %}
+                            </span>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="food-footer">
+                        <div class="price-container">
+                            <span class="price">${{ item.price }}</span>
+                        </div>
+                        <a href="/build/{{ item.id }}" class="order-btn {% if item.status == 'DANGER' %}danger-btn{% else %}primary-btn{% endif %}">
+                            {% if item.status == "DANGER" %}
+                                <span class="danger-text">Fix Allergens</span>
+                            {% else %}
+                                <span>Customize & Order</span>
+                            {% endif %}
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</body>
+</html>
