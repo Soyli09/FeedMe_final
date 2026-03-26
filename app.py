@@ -156,7 +156,7 @@ if __name__ == '__main__':
         db.create_all()
         if not FoodItem.query.first():
             # Burgers
-            db.session.add(FoodItem(name="Classic Burger", category="Burgers", ingredients="Beef, Cheese, Onion, Lettuce, Bun", price=10.0, image_url="https://images.unsplash.com/photo-1568901393947-1d09a3097756?w=500"))
+            db.session.add(FoodItem(name="Classic Burger", category="Burgers", ingredients="Beef, Cheese, Onion, Lettuce, Bun", price=10.0, image_url="https://images.unsplash.com/photo-1568901339351-630c302ee61e?w=600"))
             db.session.add(FoodItem(name="Cheeseburger", category="Burgers", ingredients="Beef, Cheddar Cheese, Pickles, Onion, Bun", price=11.0, image_url="https://images.unsplash.com/photo-1572802419294-6e0e81c529c8?w=500"))
             db.session.add(FoodItem(name="Bacon Burger", category="Burgers", ingredients="Beef, Bacon, Cheese, Lettuce, Tomato, Bun", price=12.5, image_url="https://images.unsplash.com/photo-1544373192-2c5d0ec73b7c?w=500"))
             db.session.add(FoodItem(name="Veggie Burger", category="Burgers", ingredients="Veggie Patty, Lettuce, Tomato, Onion, Bun", price=9.5, image_url="https://images.unsplash.com/photo-1525221411413-272a90c77db0?w=500"))
